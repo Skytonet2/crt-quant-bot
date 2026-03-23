@@ -1,0 +1,213 @@
+{
+  "name": "CRT-Quant-v2",
+  "version": "2.0.0",
+  "environment": "paper",
+  "scan_interval": 60,
+  "monitor_interval": 15,
+
+  "exchange": {
+    "name": "hyperliquid",
+    "testnet": true,
+    "leverage": 10,
+    "order_type": "limit",
+    "slippage_tol": 0.005,
+    "max_retries": 3,
+    "retry_delay": 1.5
+  },
+
+  "data": {
+    "symbols": ["BTC/USDC:USDC", "ETH/USDC:USDC", "SOL/USDC:USDC", "ZEC/USDC:USDC"],
+    "timeframes": ["15m", "1h", "4h", "1d"],
+    "primary_tf": "1h",
+    "htf": "4h",
+    "ltf": "15m",
+    "lookback": 500,
+    "cache_dir": "data/cache",
+    "cache_ttl_min": 30
+  },
+
+  "features": {
+    "rsi_period": 14,
+    "atr_period": 14,
+    "ema_fast": 20,
+    "ema_slow": 50,
+    "ema_trend": 200,
+    "vwap_period": 20,
+    "vol_window": 20,
+    "adx_period": 14,
+    "returns_lags": [1, 3, 5, 10, 20]
+  },
+
+  "regime": {
+    "adx_trending": 25.0,
+    "adx_ranging": 20.0,
+    "atr_expand_mult": 1.5,
+    "atr_compress_mult": 0.6,
+    "vol_high_pct": 75.0,
+    "vol_low_pct": 25.0,
+    "slope_thresh": 0.0002,
+    "hurst_window": 100
+  },
+
+  "crt": {
+    "body_ratio": 0.45,
+    "body_ratio_trend": 0.40,
+    "body_ratio_range": 0.50,
+    "min_sweep_atr": 0.10,
+    "w_sweep_depth": 0.30,
+    "w_conviction": 0.25,
+    "w_volume": 0.15,
+    "w_regime": 0.15,
+    "w_displacement": 0.15,
+    "min_displacement_atr": 0.3,
+    "min_score": 0.60,
+    "cooldown_bars": 3,
+    "require_confirmation": true,
+    "confirmation_type": "bos",
+    "max_trades_per_session": 1,
+    "allow_expansion": false,
+    "scan_tfs": ["1h", "4h", "1d"],
+    "ltf_confirmation": true,
+    "ltf_min_score": 0.50,
+    "ltf_timeout_bars": 4,
+    "ltf_map": {"1h": "15m", "4h": "1h", "1d": "4h"}
+  },
+
+  "obfvg": {
+    "enabled": true,
+    "scan_tfs": ["1h", "4h", "1d"],
+    "ob_displacement_atr": 1.5,
+    "ob_max_age_bars": 50,
+    "ob_max_active": 5,
+    "fvg_min_gap_atr": 0.3,
+    "fvg_fill_pct": 0.5,
+    "fvg_max_age_bars": 30,
+    "w_ob_strength": 0.25,
+    "w_fvg_width": 0.20,
+    "w_confluence": 0.20,
+    "w_volume": 0.15,
+    "w_regime": 0.10,
+    "w_htf_bias": 0.10,
+    "min_score": 0.55,
+    "confluence_bonus": 0.15,
+    "cooldown_bars": 3,
+    "max_trades_per_session": 1,
+    "ltf_confirmation": true,
+    "ltf_map": {"1h": "15m", "4h": "1h", "1d": "4h"}
+  },
+
+  "ml": {
+    "model_type": "xgboost",
+    "model_path": "ml/models/predictor.joblib",
+    "min_samples": 50,
+    "min_p_win": 0.55,
+    "retrain_every": 50,
+    "xgb_n": 300,
+    "xgb_depth": 5,
+    "xgb_lr": 0.05,
+    "xgb_subsample": 0.8,
+    "xgb_colsample": 0.8,
+    "cv_folds": 5,
+    "test_size": 0.20
+  },
+
+  "ai": {
+    "enabled": true,
+    "model": "claude-sonnet-4-20250514",
+    "max_tokens": 512,
+    "min_confidence": 0.50,
+    "timeout": 10,
+    "fail_open": true
+  },
+
+  "risk": {
+    "max_risk_per_trade": 0.01,
+    "max_daily_loss": 0.04,
+    "max_drawdown": 0.10,
+    "max_positions": 3,
+    "kelly_fraction": 0.5,
+    "kelly_max": 0.025,
+    "kelly_min": 0.003,
+    "atr_sl_mult": 1.5,
+    "sl_buffer_atr": 0.15,
+    "tp1_r": 1.0,
+    "tp2_r": 2.0,
+    "tp3_r": 3.0,
+    "tp1_pct": 0.50,
+    "tp2_pct": 0.30,
+    "time_stop_bars": 10,
+    "pause_on_3_losses": true,
+    "max_vol_spike": 3.0,
+    "api_outage_secs": 60
+  },
+
+  "portfolio": {
+    "vol_target": 0.15,
+    "max_corr": 0.70,
+    "max_asset_exposure": 0.40,
+    "rebalance_hours": 24
+  },
+
+  "backtest": {
+    "initial_capital": 10000.0,
+    "commission": 0.0005,
+    "slippage": 0.001,
+    "wf_train_pct": 0.60,
+    "wf_val_pct": 0.20,
+    "wf_test_pct": 0.20,
+    "wf_windows": 5,
+    "mc_runs": 1000,
+    "mc_confidence": 0.95,
+    "min_trades": 30,
+    "min_ev": 0.02,
+    "min_sharpe": 0.5,
+    "candles_history": 50000
+  },
+
+  "evolution": {
+    "population": 30,
+    "generations": 15,
+    "mutation_rate": 0.15,
+    "elite_pct": 0.20,
+    "tournament_k": 4,
+    "min_trades": 30,
+    "stability_delta": 0.10
+  },
+
+  "rl": {
+    "algorithm": "PPO",
+    "total_timesteps": 500000,
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "gamma": 0.99,
+    "dd_penalty": 2.0,
+    "vol_penalty": 0.5,
+    "model_path": "learning/rl_model"
+  },
+
+  "memory": {
+    "db_path": "memory/patterns.db",
+    "dim": 32,
+    "max_patterns": 5000,
+    "sim_threshold": 0.85,
+    "top_k": 5
+  },
+
+  "journal": {
+    "db_path": "journal/trades.db",
+    "csv_path": "journal/trades.csv"
+  },
+
+  "monitoring": {
+    "log_dir": "logs",
+    "log_level": "INFO",
+    "telegram_enabled": true,
+    "alert_on_entry": true,
+    "alert_on_exit": true,
+    "alert_on_error": true,
+    "alert_on_circuit": true,
+    "perf_check_hours": 24,
+    "min_monthly_return": -0.05,
+    "min_sharpe_live": 0.3
+  }
+}
