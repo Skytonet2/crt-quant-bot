@@ -27,18 +27,19 @@ class MarketDataFetcher:
     def _setup_primary(self):
         try:
             self.add_exchange(
-                name      = self.cfg.exchange.name,
-                api_key   = self.cfg.exchange.api_key,
-                api_secret= self.cfg.exchange.api_secret,
-                testnet   = self.cfg.exchange.testnet,
-                wallet    = self.cfg.exchange.account_address,
+                name        = self.cfg.exchange.name,
+                api_key     = self.cfg.exchange.api_key,
+                api_secret  = self.cfg.exchange.api_secret,
+                testnet     = self.cfg.exchange.testnet,
+                wallet      = self.cfg.exchange.account_address,
+                private_key = self.cfg.exchange.private_key,
             )
         except Exception as e:
             log.warning(f"Primary exchange failed ({e}) — falling back to binance")
             self._exchanges["binance"] = ccxt.binance({"enableRateLimit": True})
             self._primary = "binance"
 
-    def add_exchange(self, name: str, api_key="", api_secret="", testnet=False, wallet=""):
+    def add_exchange(self, name: str, api_key="", api_secret="", testnet=False, wallet="", private_key=""):
         cls = getattr(ccxt, name.lower(), ccxt.binance)
         params: dict = {"enableRateLimit": True}
         if api_key:
@@ -46,6 +47,8 @@ class MarketDataFetcher:
             params["secret"] = api_secret
         if wallet:
             params["walletAddress"] = wallet
+        if private_key:
+            params["privateKey"] = private_key
         ex = cls(params)
         if testnet:
             try: ex.set_sandbox_mode(True)
